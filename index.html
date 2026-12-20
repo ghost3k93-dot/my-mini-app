@@ -1,46 +1,54 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Loadz</title>
-<script src="https://telegram.org/js/telegram/web-app.js"></script> 
+<script src="https://telegram.org/js/telegram-we -app.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 18px;font-family:-apple-system,sans-serif;background:radial-gradient(circle at 50% 20%,#1e1b4b,#09090b 75%);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .4s}
+body{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:12px 14px 16px;font-family:-apple-system,sans-serif;background:radial-gradient(circle at 50% 20%,#1e1b4b,#09090b 75%);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .4s}
 body.fever{background:radial-gradient(circle at 50% 25%,#581c87,#09090b 75%)}
-.top{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700}
-.badge{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;padding:3px 10px;border-radius:99px;font-size:12px}
-.fever-wrap{margin-top:8px;background:rgba(255,255,255,.08);height:6px;border-radius:99px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);padding:8px 12px;border-radius:14px;font-size:13px;font-weight:700}
+.top-r{display:flex;gap:8px;align-items:center}
+.snd{background:rgba(255,255,255,.12);border:none;color:#fff;padding:4px 8px;border-radius:8px;font-size:13px;cursor:pointer}
+.badge{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;padding:4px 10px;border-radius:99px;font-size:12px}
+.fever-wrap{margin-top:6px;background:rgba(255,255,255,.08);height:6px;border-radius:99px;overflow:hidden}
 #fbar{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ec4899);transition:width .1s}
 .mid{text-align:center}
-#score{font-size:46px;font-weight:900;letter-spacing:-1px}
+#score{font-size:44px;font-weight:900;letter-spacing:-1px}
 .sub{font-size:13px;color:#fbbf24;margin-top:2px;font-weight:600}
-.stage{position:relative;display:flex;align-items:center;justify-content:center;perspective:600px;height:230px}
-#coin{width:205px;height:205px;border-radius:50%;border:6px solid #fbbf24;background:radial-gradient(circle at 35% 25%,#fde047,#f59e0b 50%,#92400e);box-shadow:0 0 40px rgba(245,158,11,.45),inset 0 4px 12px rgba(255,255,255,.6);color:#451a03;font-size:34px;font-weight:900;cursor:pointer;transition:transform .08s ease-out,box-shadow .3s}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;perspective:600px;height:215px}
+#coin{width:195px;height:195px;border-radius:50%;border:6px solid #fbbf24;background:radial-gradient(circle at 35% 25%,#fde047,#f59e0b 50%,#92400e);box-shadow:0 0 40px rgba(245,158,11,.45),inset 0 4px 12px rgba(255,255,255,.6);color:#451a03;font-size:32px;font-weight:900;cursor:pointer;transition:transform .08s ease-out}
 body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 25%,#f9a8d4,#db2777 50%,#701a75);color:#fff;box-shadow:0 0 55px rgba(236,72,153,.8)}
 .pop{position:absolute;font-size:24px;font-weight:900;color:#fde047;pointer-events:none;animation:up .75s ease-out forwards;z-index:10}
 .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fde047;pointer-events:none;animation:fly .6s ease-out forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(1.25)}}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-85px) scale(1.25)}}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
-.view{display:none;flex-direction:column;gap:10px;width:100%;max-width:400px;margin:0 auto}
+.view{display:none;flex-direction:column;gap:9px;width:100%;max-width:400px;margin:0 auto}
 .view.active{display:flex}
-.card{background:rgba(255,255,255,.07);padding:12px;border-radius:14px}
+.card{background:rgba(255,255,255,.07);padding:11px;border-radius:14px}
 .row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;font-weight:600}
-.track{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.track{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
 #fill{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .15s}
-.btn{width:100%;border:none;border-radius:14px;padding:13px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.btn{width:100%;border:none;border-radius:14px;padding:12px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.35}
-.tag{background:#fbbf24;color:#000;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800}
-.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:rgba(255,255,255,.06);padding:6px;border-radius:16px}
-.tab{border:none;background:transparent;color:#a1a1aa;padding:10px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+.ad-btn{background:linear-gradient(90deg,#10b981,#059669)}
+.tag{background:#fbbf24;color:#000;padding:4px 9px;border-radius:8px;font-size:12px;font-weight:800}
+.wheel-box{position:relative;width:210px;height:210px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+.ptr{position:absolute;top:-10px;z-index:5;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #ef4444;filter:drop-shadow(0 2px 4px #000)}
+#wheel{width:200px;height:200px;border-radius:50%;border:5px solid #fbbf24;background:conic-gradient(#f59e0b 0deg 60deg,#6366f1 60deg 120deg,#ec4899 120deg 180deg,#10b981 180deg 240deg,#8b5cf6 240deg 300deg,#ef4444 300deg 360deg);transition:transform 3.5s cubic-bezier(.15,.85,.25,1);position:relative;box-shadow:0 0 30px rgba(245,158,11,.35)}
+.wl{position:absolute;inset:0;display:flex;justify-content:center;padding-top:14px;font-size:13px;font-weight:900;text-shadow:0 1px 3px #000}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:rgba(255,255,255,.06);padding:5px;border-radius:16px}
+.tab{border:none;background:transparent;color:#a1a1aa;padding:9px 4px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}
 .tab.active{background:rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
 <div>
-<div class="top"><span id="u">Player</span><span class="badge" id="rk">🥉 Bronze</span></div>
+<div class="top"><span>⚡ LOADZ</span><div class="top-r"><button class="snd" id="snd">🔊</button><span class="badge" id="rk">🥉 Bronze</span></div></div>
 <div class="fever-wrap"><div id="fbar"></div></div>
 </div>
 
@@ -48,6 +56,19 @@ body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 2
 <div class="mid"><div id="score">0</div><div class="sub" id="st">+1/tap • +0/s</div></div>
 <div class="stage" id="stg"><button id="coin">LOADZ</button></div>
 <div class="card"><div class="row"><span>⚡ Energy</span><span id="et">100/100</span></div><div class="track"><div id="fill"></div></div></div>
+</div>
+
+<div class="view" id="v-spin">
+<div class="wheel-box"><div class="ptr"></div><div id="wheel">
+<div class="wl" style="transform:rotate(30deg)">2500</div>
+<div class="wl" style="transform:rotate(90deg)">100</div>
+<div class="wl" style="transform:rotate(150deg)">500</div>
+<div class="wl" style="transform:rotate(210deg)">1000</div>
+<div class="wl" style="transform:rotate(270deg)">250</div>
+<div class="wl" style="transform:rotate(330deg)">750</div>
+</div></div>
+<button class="btn" id="sp1"><span>🎡 Free Lucky Spin</span><span class="tag" id="spt">Ready!</span></button>
+<button class="btn ad-btn" id="sp2"><span>📺 Watch Ad for Extra Spin</span><span class="tag">+1 Spin</span></button>
 </div>
 
 <div class="view" id="v-shop">
@@ -58,29 +79,40 @@ body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 2
 </div>
 
 <div class="view" id="v-quest">
+<button class="btn ad-btn" id="qa"><span>📺 Watch Video Ad Bonus</span><span class="tag">+500</span></button>
 <button class="btn" id="q1"><span>🎁 Daily Login Bonus</span><span class="tag" id="qt1">+250</span></button>
 <button class="btn" id="q2"><span>📢 Share Loadz with Friends</span><span class="tag" id="qt2">+500</span></button>
-<button class="btn" id="q3"><span>🔥 Fever Mode Guide</span><span class="tag">Tap Fast!</span></button>
 </div>
 
 <div class="nav">
 <button class="tab active" onclick="tab('mine',this)">⛏️ Mine</button>
+<button class="tab" onclick="tab('spin',this)">🎡 Spin</button>
 <button class="tab" onclick="tab('shop',this)">🚀 Boosts</button>
-<button class="tab" onclick="tab('quest',this)">🎯 Quests</button>
+<button class="tab" onclick="tab('quest',this)">🎯 Earn</button>
 </div>
 
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
 const $=id=>document.getElementById(id);
-$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"Player");
+let muted=false,ctx=null;
+function beep(f,t="sine",d=.08,v=.15){
+if(muted)return;
+if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+if(ctx.state==="suspended")ctx.resume();
+const o=ctx.createOscillator(),g=ctx.createGain();
+o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);
+o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);
+}
+$("snd").onclick=()=>{muted=!muted;$("snd").textContent=muted?"🔇":"🔊"};
 
-let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,mx=+localStorage.getItem("mx")||100,e=+(localStorage.getItem("e")??mx),d=+localStorage.getItem("d")||0,rf=+(localStorage.getItem("rf")??3),sh=+localStorage.getItem("sh")||0;
-let combo=0,fever=false;
+let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,mx=+localStorage.getItem("mx")||100,e=+(localStorage.getItem("e")??mx),d=+localStorage.getItem("d")||0,rf=+(localStorage.getItem("rf")??3),sh=+localStorage.getItem("sh")||0,lsp=+localStorage.getItem("lsp")||0;
+let combo=0,fever=false,rot=0,spinning=false;
 
 function tab(name,el){
 document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
 document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-$("v-"+name).classList.add("active");el.classList.add("active");
+$("v-"+name).classList.add("active");el.classList.add("active");beep(520,"sine",.05,.1);
 }
 
 function ui(){
@@ -94,46 +126,50 @@ $("c1").textContent=t*25;$("b1").disabled=s<t*25;
 $("c2").textContent=(a+1)*50;$("b2").disabled=s<(a+1)*50;
 $("c3").textContent=mx;$("b3").disabled=s<mx;
 $("c4").textContent=rf+"/3";$("b4").disabled=rf<=0||e>=mx;
-const ok=Date.now()-d>864e5;
-$("qt1").textContent=ok?"+250":"Done ✓";$("q1").disabled=!ok;
+const ok=Date.now()-d>864e5;$("qt1").textContent=ok?"+250":"Done ✓";$("q1").disabled=!ok;
 $("qt2").textContent=sh?"Claimed ✓":"+500";$("q2").disabled=!!sh;
-localStorage.setItem("s",s);localStorage.setItem("t",t);localStorage.setItem("a",a);localStorage.setItem("mx",mx);localStorage.setItem("e",e);localStorage.setItem("d",d);localStorage.setItem("rf",rf);localStorage.setItem("sh",sh);
+const spok=Date.now()-lsp>432e5;$("spt").textContent=spok?"Ready!":"12h Cooldown";$("sp1").disabled=!spok||spinning;
+localStorage.setItem("s",s);localStorage.setItem("t",t);localStorage.setItem("a",a);localStorage.setItem("mx",mx);localStorage.setItem("e",e);localStorage.setItem("d",d);localStorage.setItem("rf",rf);localStorage.setItem("sh",sh);localStorage.setItem("lsp",lsp);
 }
 
 $("coin").addEventListener("pointerdown",ev=>{
 if(e<=0)return;
 const r=$("coin").getBoundingClientRect();
-const x=(ev.clientX-r.left-r.width/2)/8,y=(ev.clientY-r.top-r.height/2)/8;
-$("coin").style.transform=`rotateX(${-y}deg) rotateY(${x}deg) scale(.94)`;
+$("coin").style.transform=`rotateX(${-(ev.clientY-r.top-r.height/2)/8}deg) rotateY(${(ev.clientX-r.left-r.width/2)/8}deg) scale(.94)`;
 setTimeout(()=>$("coin").style.transform="",100);
 
-if(!fever){combo=Math.min(100,combo+8);if(combo>=100){fever=true;document.body.classList.add("fever");tg?.HapticFeedback?.notificationOccurred("warning");setTimeout(()=>{fever=false;combo=0;document.body.classList.remove("fever");ui()},8000)}}
+if(!fever){combo=Math.min(100,combo+8);if(combo>=100){fever=true;document.body.classList.add("fever");beep(880,"triangle",.3,.25);tg?.HapticFeedback?.notificationOccurred("warning");setTimeout(()=>{fever=false;combo=0;document.body.classList.remove("fever");ui()},8000)}}
 const gain=t*(fever?2:1);s+=gain;e--;
-
-const sr=$("stg").getBoundingClientRect();
-const px=ev.clientX-sr.left,py=ev.clientY-sr.top;
+beep(fever?750+Math.random()*200:420+Math.random()*120,"sine",.07,.15);
+const sr=$("stg").getBoundingClientRect(),px=ev.clientX-sr.left,py=ev.clientY-sr.top;
 const p=document.createElement("div");p.className="pop";p.textContent="+"+gain;p.style.left=(px-15)+"px";p.style.top=(py-25)+"px";$("stg").appendChild(p);setTimeout(()=>p.remove(),750);
-
-for(let i=0;i<5;i++){
-const sp=document.createElement("div");sp.className="spark";sp.style.left=px+"px";sp.style.top=py+"px";
-sp.style.setProperty("--dx",(Math.random()*140-70)+"px");sp.style.setProperty("--dy",(Math.random()*140-70)+"px");
-$("stg").appendChild(sp);setTimeout(()=>sp.remove(),600);
-}
+for(let i=0;i<5;i++){const sp=document.createElement("div");sp.className="spark";sp.style.left=px+"px";sp.style.top=py+"px";sp.style.setProperty("--dx",(Math.random()*140-70)+"px");sp.style.setProperty("--dy",(Math.random()*140-70)+"px");$("stg").appendChild(sp);setTimeout(()=>sp.remove(),600)}
 tg?.HapticFeedback?.impactOccurred(fever?"heavy":"medium");ui();
 });
 
-$("b1").onclick=()=>{if(s>=t*25){s-=t*25;t++;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
-$("b2").onclick=()=>{if(s>=(a+1)*50){s-=(a+1)*50;a++;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
-$("b3").onclick=()=>{if(s>=mx){s-=mx;mx+=50;e=mx;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
-$("b4").onclick=()=>{if(rf>0&&e<mx){rf--;e=mx;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
-$("q1").onclick=()=>{if(Date.now()-d>864e5){s+=250;d=Date.now();tg?.HapticFeedback?.notificationOccurred("success");ui()}};
-$("q2").onclick=()=>{
-const url="https://t.me"+encodeURIComponent("https://t.me")+"&text="+encodeURIComponent("Come play Loadz with me!");
-if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url);
-if(!sh){s+=500;sh=1;ui()}
-};
-$("q3").onclick=()=>alert("Tap fast to fill the top bar! At 100%, Fever Mode activates for 8 seconds of 2X coins!");
+const prizes=[750,250,1000,500,100,2500];
+function spinWheel(){
+if(spinning)return;spinning=true;
+const idx=Math.floor(Math.random()*6);
+rot+=1800+(idx*60)+30;
+$("wheel").style.transform=`rotate(${rot}deg)`;
+let ticks=0;const iv=setInterval(()=>{beep(600,"square",.03,.08);if(++ticks>18)clearInterval(iv)},160);
+setTimeout(()=>{spinning=false;const won=prizes[idx];s+=won;beep(950,"triangle",.35,.25);tg?.HapticFeedback?.notificationOccurred("success");alert(`🎉 You won +${won} LOADZ!`);ui()},3600);
+}
+$("sp1").onclick=()=>{if(Date.now()-lsp>432e5&&!spinning){lsp=Date.now();spinWheel();ui()}};
 
+function showRewardAd(onReward){
+alert("📺 Ad Slot Ready! Connect your AdsGram Block ID here to show a real 15s video ad.");
+onReward();
+}
+$("sp2").onclick=()=>showRewardAd(()=>spinWheel());
+$("qa").onclick=()=>showRewardAd(()=>{s+=500;beep(880,"triangle",.25,.2);ui()});
+$("b1").onclick=()=>{if(s>=t*25){s-=t*25;t++;beep(700,"triangle",.15,.2);ui()}};
+$("b2").onclick=()=>{if(s>=(a+1)*50){s-=(a+1)*50;a++;beep(700,"triangle",.15,.2);ui()}};
+$("b3").onclick=()=>{if(s>=mx){s-=mx;mx+=50;e=mx;beep(700,"triangle",.15,.2);ui()}};
+$("b4").onclick=()=>{if(rf>0&&e<mx){rf--;e=mx;beep(700,"triangle",.15,.2);ui()}};
+$("q1").onclick=()=>{if(Date.now()-d>864e5){s+=250;d=Date.now();beep(820,"triangle",.2,.2);ui()}};
+$("q2").onclick=()=>{const u="https://t.me"+encodeURIComponent("https://t.me")+"&text="+encodeURIComponent("Spin & tap to earn on Loadz!");if(tg?.openTelegramLink)tg.openTelegramLink(u);else window.open(u);if(!sh){s+=500;sh=1;ui()}};
 setInterval(()=>{s+=a;if(e<mx)e++;if(!fever&&combo>0)combo=Math.max(0,combo-4);ui()},1000);
 ui();
 </script>
