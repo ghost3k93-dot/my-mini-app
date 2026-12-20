@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Loadz</title>
 <script src="https://telegram.org"></script>
-<script>
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 18px;font-family:-apple-system,sans-serif;background:radial-gradient(circle at 50% 20%,#1e1b4b,#09090b 75%);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .4s}
 body.fever{background:radial-gradient(circle at 50% 25%,#581c87,#09090b 75%)}
@@ -72,7 +72,7 @@ body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 2
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
 const $=id=>document.getElementById(id);
-$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"OTT");
+$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"Player");
 
 let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,mx=+localStorage.getItem("mx")||100,e=+(localStorage.getItem("e")??mx),d=+localStorage.getItem("d")||0,rf=+(localStorage.getItem("rf")??3),sh=+localStorage.getItem("sh")||0;
 let combo=0,fever=false;
