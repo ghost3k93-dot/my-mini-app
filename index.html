@@ -7,67 +7,134 @@
 <script src="https://telegram.org"></script>/js/telegram-web-app.js
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 16px 24px;font-family:-apple-system,sans-serif;background:radial-gradient(circle at 50% 25%,#1e1b4b,#09090b 75%);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent}
-.top{width:100%;max-width:400px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700}
-.badge{background:#f59e0b;color:#000;padding:3px 10px;border-radius:99px;font-size:12px}
+body{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px 18px;font-family:-apple-system,sans-serif;background:radial-gradient(circle at 50% 20%,#1e1b4b,#09090b 75%);color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .4s}
+body.fever{background:radial-gradient(circle at 50% 25%,#581c87,#09090b 75%)}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700}
+.badge{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;padding:3px 10px;border-radius:99px;font-size:12px}
+.fever-wrap{margin-top:8px;background:rgba(255,255,255,.08);height:6px;border-radius:99px;overflow:hidden}
+#fbar{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#ec4899);transition:width .1s}
 .mid{text-align:center}
-#score{font-size:48px;font-weight:900}
-.sub{font-size:13px;color:#fbbf24;margin-top:4px}
-.stage{position:relative;display:flex;align-items:center;justify-content:center}
-#coin{width:200px;height:200px;border-radius:50%;border:6px solid #fbbf24;background:radial-gradient(circle at 35% 25%,#fde047,#f59e0b 50%,#92400e);box-shadow:0 10px 35px rgba(245,158,11,.4);color:#451a03;font-size:34px;font-weight:900;cursor:pointer}
-#coin:active{transform:scale(.93)}
-.pop{position:absolute;font-size:24px;font-weight:900;color:#fde047;pointer-events:none;animation:up .7s ease-out forwards}
-@keyframes up{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-80px)}}
-.bot{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+#score{font-size:46px;font-weight:900;letter-spacing:-1px}
+.sub{font-size:13px;color:#fbbf24;margin-top:2px;font-weight:600}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;perspective:600px;height:230px}
+#coin{width:205px;height:205px;border-radius:50%;border:6px solid #fbbf24;background:radial-gradient(circle at 35% 25%,#fde047,#f59e0b 50%,#92400e);box-shadow:0 0 40px rgba(245,158,11,.45),inset 0 4px 12px rgba(255,255,255,.6);color:#451a03;font-size:34px;font-weight:900;cursor:pointer;transition:transform .08s ease-out,box-shadow .3s}
+body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 25%,#f9a8d4,#db2777 50%,#701a75);color:#fff;box-shadow:0 0 55px rgba(236,72,153,.8)}
+.pop{position:absolute;font-size:24px;font-weight:900;color:#fde047;pointer-events:none;animation:up .75s ease-out forwards;z-index:10}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fde047;pointer-events:none;animation:fly .6s ease-out forwards}
+@keyframes up{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(1.25)}}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+.view{display:none;flex-direction:column;gap:10px;width:100%;max-width:400px;margin:0 auto}
+.view.active{display:flex}
 .card{background:rgba(255,255,255,.07);padding:12px;border-radius:14px}
-.row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
-.track{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
-#fill{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{border:none;border-radius:14px;padding:12px 8px;background:rgba(255,255,255,.1);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;font-weight:600}
+.track{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .15s}
+.btn{width:100%;border:none;border-radius:14px;padding:13px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.35}
-.daily{grid-column:span 2;background:linear-gradient(90deg,#6366f1,#8b5cf6)}
+.tag{background:#fbbf24;color:#000;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:rgba(255,255,255,.06);padding:6px;border-radius:16px}
+.tab{border:none;background:transparent;color:#a1a1aa;padding:10px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+.tab.active{background:rgba(255,255,255,.14);color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><span id="u">Player</span><span class="badge" id="rk">Bronze</span></div>
+<div>
+<div class="top"><span id="u">Player</span><span class="badge" id="rk">🥉 Bronze</span></div>
+<div class="fever-wrap"><div id="fbar"></div></div>
+</div>
+
+<div class="view active" id="v-mine">
 <div class="mid"><div id="score">0</div><div class="sub" id="st">+1/tap • +0/s</div></div>
 <div class="stage" id="stg"><button id="coin">LOADZ</button></div>
-<div class="bot">
 <div class="card"><div class="row"><span>⚡ Energy</span><span id="et">100/100</span></div><div class="track"><div id="fill"></div></div></div>
-<div class="grid">
-<button class="btn" id="b1">Multitap (+1)<br>Cost: 25</button>
-<button class="btn" id="b2">Auto Bot (+1/s)<br>Cost: 50</button>
-<button class="btn daily" id="b3">🎁 Daily Reward (+250)</button>
 </div>
+
+<div class="view" id="v-shop">
+<button class="btn" id="b1"><span>⚡ Multitap (+1/tap)</span><span class="tag" id="c1">25</span></button>
+<button class="btn" id="b2"><span>🤖 Auto Bot (+1/s)</span><span class="tag" id="c2">50</span></button>
+<button class="btn" id="b3"><span>🔋 Max Energy (+50)</span><span class="tag" id="c3">75</span></button>
+<button class="btn" id="b4"><span>🥤 Free Energy Refill</span><span class="tag" id="c4">3/3</span></button>
 </div>
+
+<div class="view" id="v-quest">
+<button class="btn" id="q1"><span>🎁 Daily Login Bonus</span><span class="tag" id="qt1">+250</span></button>
+<button class="btn" id="q2"><span>📢 Share Loadz with Friends</span><span class="tag" id="qt2">+500</span></button>
+<button class="btn" id="q3"><span>🔥 Fever Mode Guide</span><span class="tag">Tap Fast!</span></button>
+</div>
+
+<div class="nav">
+<button class="tab active" onclick="tab('mine',this)">⛏️ Mine</button>
+<button class="tab" onclick="tab('shop',this)">🚀 Boosts</button>
+<button class="tab" onclick="tab('quest',this)">🎯 Quests</button>
+</div>
+
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
-document.getElementById("u").textContent=tg?.initDataUnsafe?.user?.first_name||"Player";
-let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,e=+(localStorage.getItem("e")??100),d=+localStorage.getItem("d")||0;
-const $=(id)=>document.getElementById(id);
-function ui(){
-$("score").textContent=Math.floor(s).toLocaleString();
-$("rk").textContent=s>=5000?"Diamond":s>=1000?"Gold":s>=250?"Silver":"Bronze";
-$("st").textContent=`+${t}/tap • +${a}/s`;
-$("et").textContent=`${e}/100`;
-$("fill").style.width=e+"%";
-$("b1").innerHTML=`Multitap (+1)<br>Cost: ${t*25}`;$("b1").disabled=s<t*25;
-$("b2").innerHTML=`Auto Bot (+1/s)<br>Cost: ${(a+1)*50}`;$("b2").disabled=s<(a+1)*50;
-const ok=Date.now()-d>864e5;
-$("b3").textContent=ok?"🎁 Daily Reward (+250)":"✅ Claimed Today";$("b3").disabled=!ok;
-localStorage.setItem("s",s);localStorage.setItem("t",t);localStorage.setItem("a",a);localStorage.setItem("e",e);localStorage.setItem("d",d);
+const $=id=>document.getElementById(id);
+$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"Player");
+
+let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,mx=+localStorage.getItem("mx")||100,e=+(localStorage.getItem("e")??mx),d=+localStorage.getItem("d")||0,rf=+(localStorage.getItem("rf")??3),sh=+localStorage.getItem("sh")||0;
+let combo=0,fever=false;
+
+function tab(name,el){
+document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+$("v-"+name).classList.add("active");el.classList.add("active");
 }
-$("coin").onclick=(ev)=>{
-if(e<=0)return;s+=t;e--;
-const p=document.createElement("div");p.className="pop";p.textContent="+"+t;
-p.style.left="90px";p.style.top="40px";$("stg").appendChild(p);setTimeout(()=>p.remove(),700);
-tg?.HapticFeedback?.impactOccurred("medium");ui();
+
+function ui(){
+const w=Math.floor(s);
+$("score").textContent=w.toLocaleString();
+$("rk").textContent=w>=10000?"💎 Diamond":w>=2500?"🥇 Gold":w>=500?"🥈 Silver":"🥉 Bronze";
+$("st").textContent=(fever?"🔥 2X FEVER! ":"")+`+${t*(fever?2:1)}/tap • +${a}/s`;
+$("et").textContent=`${e}/${mx}`;$("fill").style.width=(e/mx*100)+"%";
+$("fbar").style.width=combo+"%";
+$("c1").textContent=t*25;$("b1").disabled=s<t*25;
+$("c2").textContent=(a+1)*50;$("b2").disabled=s<(a+1)*50;
+$("c3").textContent=mx;$("b3").disabled=s<mx;
+$("c4").textContent=rf+"/3";$("b4").disabled=rf<=0||e>=mx;
+const ok=Date.now()-d>864e5;
+$("qt1").textContent=ok?"+250":"Done ✓";$("q1").disabled=!ok;
+$("qt2").textContent=sh?"Claimed ✓":"+500";$("q2").disabled=!!sh;
+localStorage.setItem("s",s);localStorage.setItem("t",t);localStorage.setItem("a",a);localStorage.setItem("mx",mx);localStorage.setItem("e",e);localStorage.setItem("d",d);localStorage.setItem("rf",rf);localStorage.setItem("sh",sh);
+}
+
+$("coin").addEventListener("pointerdown",ev=>{
+if(e<=0)return;
+const r=$("coin").getBoundingClientRect();
+const x=(ev.clientX-r.left-r.width/2)/8,y=(ev.clientY-r.top-r.height/2)/8;
+$("coin").style.transform=`rotateX(${-y}deg) rotateY(${x}deg) scale(.94)`;
+setTimeout(()=>$("coin").style.transform="",100);
+
+if(!fever){combo=Math.min(100,combo+8);if(combo>=100){fever=true;document.body.classList.add("fever");tg?.HapticFeedback?.notificationOccurred("warning");setTimeout(()=>{fever=false;combo=0;document.body.classList.remove("fever");ui()},8000)}}
+const gain=t*(fever?2:1);s+=gain;e--;
+
+const sr=$("stg").getBoundingClientRect();
+const px=ev.clientX-sr.left,py=ev.clientY-sr.top;
+const p=document.createElement("div");p.className="pop";p.textContent="+"+gain;p.style.left=(px-15)+"px";p.style.top=(py-25)+"px";$("stg").appendChild(p);setTimeout(()=>p.remove(),750);
+
+for(let i=0;i<5;i++){
+const sp=document.createElement("div");sp.className="spark";sp.style.left=px+"px";sp.style.top=py+"px";
+sp.style.setProperty("--dx",(Math.random()*140-70)+"px");sp.style.setProperty("--dy",(Math.random()*140-70)+"px");
+$("stg").appendChild(sp);setTimeout(()=>sp.remove(),600);
+}
+tg?.HapticFeedback?.impactOccurred(fever?"heavy":"medium");ui();
+});
+
+$("b1").onclick=()=>{if(s>=t*25){s-=t*25;t++;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
+$("b2").onclick=()=>{if(s>=(a+1)*50){s-=(a+1)*50;a++;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
+$("b3").onclick=()=>{if(s>=mx){s-=mx;mx+=50;e=mx;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
+$("b4").onclick=()=>{if(rf>0&&e<mx){rf--;e=mx;tg?.HapticFeedback?.notificationOccurred("success");ui()}};
+$("q1").onclick=()=>{if(Date.now()-d>864e5){s+=250;d=Date.now();tg?.HapticFeedback?.notificationOccurred("success");ui()}};
+$("q2").onclick=()=>{
+const url="https://t.me"+encodeURIComponent("https://t.me")+"&text="+encodeURIComponent("Come play Loadz with me!");
+if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url);
+if(!sh){s+=500;sh=1;ui()}
 };
-$("b1").onclick=()=>{if(s>=t*25){s-=t*25;t++;ui()}};
-$("b2").onclick=()=>{if(s>=(a+1)*50){s-=(a+1)*50;a++;ui()}};
-$("b3").onclick=()=>{if(Date.now()-d>864e5){s+=250;d=Date.now();ui()}};
-setInterval(()=>{s+=a;if(e<100)e++;ui()},1000);
+$("q3").onclick=()=>alert("Tap fast to fill the top bar! At 100%, Fever Mode activates for 8 seconds of 2X coins!");
+
+setInterval(()=>{s+=a;if(e<mx)e++;if(!fever&&combo>0)combo=Math.max(0,combo-4);ui()},1000);
 ui();
 </script>
 </body>
