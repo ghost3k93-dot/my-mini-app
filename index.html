@@ -72,7 +72,7 @@ body.fever #coin{border-color:#f472b6;background:radial-gradient(circle at 35% 2
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
 const $=id=>document.getElementById(id);
-$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"Player");
+$("u").textContent="👤 "+(tg?.initDataUnsafe?.user?.first_name||"OTT");
 
 let s=+localStorage.getItem("s")||0,t=+localStorage.getItem("t")||1,a=+localStorage.getItem("a")||0,mx=+localStorage.getItem("mx")||100,e=+(localStorage.getItem("e")??mx),d=+localStorage.getItem("d")||0,rf=+(localStorage.getItem("rf")??3),sh=+localStorage.getItem("sh")||0;
 let combo=0,fever=false;
